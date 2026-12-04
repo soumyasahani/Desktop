@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management Dashboard</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        input {
+            width: 200px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #studentList {
+            padding: 0;
+        }
+
+        #studentList li {
+            list-style: none;
+            padding: 12px;
+            background: #eeeeee;
+            margin: 8px 0;
+            border-radius: 5px;
+        }
+
+        .student-details {
+            display: inline-block;
+        }
+
+        .delete {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            float: right;
+        }
+
+        .edit {
+            background: #3498db;
+            color: white;
+            border: none;
+            float: right;
+        }
+
+        #message {
+            font-weight: bold;
+        }
+
+        #studentCount {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Management Dashboard</h2>
+
+    <form id="studentForm">
+        <input type="text" id="name" placeholder="Student Name">
+        <input type="text" id="email" placeholder="Student Email">
+        <input type="text" id="department" placeholder="Department">
+        <input type="number" id="semester" placeholder="Semester" min="1">
+
+        <button type="submit" id="submitButton">Add Student</button>
+        <button type="button" id="cancelEdit" style="display:none;">
+            Cancel Edit
+        </button>
+    </form>
+
+    <p id="message"></p>
+
+    <hr>
+
+    <input type="text" id="search" placeholder="Search students by name">
+
+    <p>Total Students: <span id="studentCount">0</span></p>
+
+    <button id="toggle">Show / Hide Students</button>
+
+    <h3>Student Records</h3>
+
+    <ul id="studentList"></ul>
+
+</div>
+
+<script>
+    $(function() {
+
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+        let editingId = null;
+
+        // Save student data in local storage
+        function saveStudents() {
+            localStorage.setItem("students", JSON.stringify(students));
+        }
+
+        // Display student records
+        function displayStudents() {
+            $("#studentList").empty();
+
+            $.each(students, function(index, student) {
+
+                let item = $("<li>");
+
+                let details = $("<span>")
+                    .addClass("student-details")
+                    .text(
+                        student.name + " | " +
+                        student.email + " | " +
+                        student.department + " | Semester " +
+                        student.semester
+                    );
+
+                let deleteButton = $("<button>")
+                    .text("Delete")
+                    .addClass("delete")
+                    .attr("data-id", student.id);
+
+                let editButton = $("<button>")
+                    .text("Edit")
+                    .addClass("edit")
+                    .attr("data-id", student.id);
+
+                item.append(details);
+                item.append(deleteButton);
+                item.append(editButton);
+
+                $("#studentList").append(item);
+            });
+
+            $("#studentCount").text(students.length);
+            searchStudents();
+        }
+
+        // Search students by name
+        function searchStudents() {
+            let searchText = $("#search").val().toLowerCase();
+
+            $("#studentList li").each(function() {
+                let studentText = $(this).text().toLowerCase();
+
+                if (studentText.includes(searchText)) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+        }
+
+        // Add or update a student
+        $("#studentForm").submit(function(e) {
+            e.preventDefault();
+
+            let name = $("#name").val().trim();
+            let email = $("#email").val().trim();
+            let department = $("#department").val().trim();
+            let semester = $("#semester").val().trim();
+
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (
+                name === "" ||
+                !emailPattern.test(email) ||
+                department === "" ||
+                semester === "" ||
+                Number(semester) < 1
+            ) {
+                $("#message")
+                    .css("color", "red")
+                    .text("Please enter valid student details.");
+                return;
+            }
+
+            if (editingId === null) {
+
+                let student = {
+                    id: Date.now(),
+                    name: name,
+                    email: email,
+                    department: department,
+                    semester: semester
+                };
+
+                students.push(student);
+
+                $("#message")
+                    .css("color", "green")
+                    .text("Student added successfully!");
+
+            } else {
+
+                $.each(students, function(index, student) {
+                    if (student.id === editingId) {
+                        student.name = name;
+                        student.email = email;
+                        student.department = department;
+                        student.semester = semester;
+                    }
+                });
+
+                $("#message")
+                    .css("color", "green")
+                    .text("Student updated successfully!");
+
+                editingId = null;
+                $("#submitButton").text("Add Student");
+                $("#cancelEdit").hide();
+            }
+
+            saveStudents();
+            displayStudents();
+            $("#studentForm")[0].reset();
+        });
+
+        // Edit student
+        $("#studentList").on("click", ".edit", function() {
+            let id = Number($(this).attr("data-id"));
+
+            $.each(students, function(index, student) {
+                if (student.id === id) {
+                    $("#name").val(student.name);
+                    $("#email").val(student.email);
+                    $("#department").val(student.department);
+                    $("#semester").val(student.semester);
+                }
+            });
+
+            editingId = id;
+            $("#submitButton").text("Update Student");
+            $("#cancelEdit").show();
+
+            $("#message")
+                .css("color", "blue")
+                .text("Edit the details and click Update Student.");
+        });
+
+        // Delete student
+        $("#studentList").on("click", ".delete", function() {
+            let id = Number($(this).attr("data-id"));
+
+            students = students.filter(function(student) {
+                return student.id !== id;
+            });
+
+            saveStudents();
+            displayStudents();
+
+            $("#message")
+                .css("color", "green")
+                .text("Student deleted successfully!");
+        });
+
+        // Cancel editing
+        $("#cancelEdit").click(function() {
+            editingId = null;
+            $("#studentForm")[0].reset();
+            $("#submitButton").text("Add Student");
+            $("#cancelEdit").hide();
+            $("#message").text("");
+        });
+
+        // Search as the user types
+        $("#search").on("keyup", function() {
+            searchStudents();
+        });
+
+        // Show or hide the student list
+        $("#toggle").click(function() {
+            $("#studentList").slideToggle(500);
+        });
+
+        // Display saved records when the page opens
+        displayStudents();
+
+    });
+</script>
+
+</body>
+</html>

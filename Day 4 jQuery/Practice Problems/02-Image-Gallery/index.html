@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Gallery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Image Gallery</h2>
+
+    <button id="fadeBtn">Fade Images</button>
+    <button id="slideBtn">Slide Images</button>
+
+    <div id="gallery">
+        <img src="https://picsum.photos/id/1015/200/150" alt="Nature">
+        <img src="https://picsum.photos/id/1025/200/150" alt="Animal">
+        <img src="https://picsum.photos/id/1035/200/150" alt="Landscape">
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $("#fadeBtn").click(function() {
+                $("#gallery img").fadeToggle(1000);
+            });
+
+            $("#slideBtn").click(function() {
+                $("#gallery").slideToggle(1000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Listing</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        .product {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px;
+            width: 220px;
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        .product img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Product Listing</h2>
+
+    <button id="loadProducts">Load Products</button>
+
+    <p id="message"></p>
+    <div id="products"></div>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#loadProducts").click(function() {
+
+                $("#message").text("Loading products...");
+                $("#products").empty();
+
+                $.get("https://dummyjson.com/products?limit=8", function(data) {
+
+                    $("#message").text("");
+
+                    $.each(data.products, function(index, product) {
+
+                        let card = $("<div>").addClass("product");
+
+                        $("<img>")
+                            .attr("src", product.thumbnail)
+                            .attr("alt", product.title)
+                            .appendTo(card);
+
+                        $("<h3>")
+                            .text(product.title)
+                            .appendTo(card);
+
+                        $("<p>")
+                            .text("Price: $" + product.price)
+                            .appendTo(card);
+
+                        $("<p>")
+                            .text(product.description)
+                            .appendTo(card);
+
+                        $("#products").append(card);
+                    });
+
+                }).fail(function() {
+                    $("#message").text("Unable to load products. Try again.");
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
