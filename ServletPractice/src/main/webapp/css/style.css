@@ -1,0 +1,356 @@
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #263238;
+}
+
+h1, h2, h3 {
+    color: #173b63;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+/* Main content area */
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Forms and input fields */
+form {
+    margin: 20px 0;
+}
+
+label {
+    display: inline-block;
+    margin: 8px 0;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 450px;
+    padding: 10px;
+    margin: 6px 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Buttons */
+button,
+.button {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Links */
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Dashboard navigation */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin: 12px 0;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #dbe2ea;
+    text-align: left;
+}
+
+th {
+    background-color: #173b63;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+/* Status and error messages */
+.error {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.success {
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* Small-screen support */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
+/* Colorful page background */
+body {
+    background: linear-gradient(135deg, #dbeafe, #fce7f3);
+    color: #1f2937;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 15px;
+}
+
+/* Main content panel */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(31, 41, 55, 0.12);
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #4338ca;
+    text-align: center;
+}
+
+/* Login and registration forms: one field per row */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+form label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+    color: #374151;
+}
+
+form input,
+form select,
+form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #c7d2fe;
+    border-radius: 7px;
+    background: #f9fafb;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: 2px solid #818cf8;
+    border-color: #4f46e5;
+}
+
+/* Colorful buttons */
+button,
+input[type="submit"],
+.button {
+    display: inline-block;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover,
+.button:hover {
+    background: #3730a3;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+}
+
+th {
+    background: #4f46e5;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+tr:nth-child(even) {
+    background: #eef2ff;
+}
+
+/* Links */
+a {
+    color: #4338ca;
+}
+
+a.button {
+    color: white;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+    .container {
+        padding: 18px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+/* Colorful login and registration pages */
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 15px;
+    font-family: Arial, sans-serif;
+}
+
+/* White card on the colored background */
+.container {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Heading */
+h2 {
+    color: #5b21b6;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Form fields stacked vertically */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+form label {
+    font-weight: bold;
+    color: #374151;
+}
+
+form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #c4b5fd;
+    border-radius: 8px;
+    background: #f5f3ff;
+}
+
+form input:focus {
+    outline: 2px solid #8b5cf6;
+}
+
+/* Login buttons */
+form button,
+form input[type="submit"] {
+    background: #6d28d9;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+form button:hover,
+form input[type="submit"]:hover {
+    background: #4c1d95;
+}
+
+/* Links */
+.container a {
+    color: #6d28d9;
+    font-weight: bold;
+}
